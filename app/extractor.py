@@ -1,12 +1,11 @@
-from google import genai
-from google.genai import types
+from openai import OpenAI
 import os
 import json
 from dotenv import load_dotenv
 from app.models import ExtractedInvoice
 
 load_dotenv()
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 def extract_invoice_fields(raw_text: str) -> ExtractedInvoice:
     
@@ -32,17 +31,17 @@ def extract_invoice_fields(raw_text: str) -> ExtractedInvoice:
     {raw_text}
     """
     
-    response = client.models.generate_content(
-        model="gemini-2.0-flash",
-        contents=prompt
-)
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0
+    )
     
-    # Clean response - remove markdown if Gemini adds it
-    cleaned = response.text.strip()
+    cleaned = response.choices[0].message.content.strip()
     if cleaned.startswith("```"):
         cleaned = cleaned.split("```")[1]
         if cleaned.startswith("json"):
             cleaned = cleaned[4:]
     
     data = json.loads(cleaned)
-    return ExtractedInvoice(**data) 
+    return ExtractedInvoice(**data)

@@ -67,7 +67,7 @@ def generate_report(invoice: ExtractedInvoice, validation: ValidationResult) -> 
             ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#1a1a2e')),
             ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
             ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-            ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+            ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),``
             ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#f5f5f5')]),
             ('PADDING', (0, 0), (-1, -1), 8),
         ]))
