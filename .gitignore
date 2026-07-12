@@ -1,3 +1,6 @@
-.env
+invoice-env/
 venv/
 __pycache__/
+*.pyc
+.env
+invoices.db

@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pymupdf
+easyocr
+pillow
+numpy
+openai
+python-dotenv
+sqlalchemy
+reportlab
+pydantic
